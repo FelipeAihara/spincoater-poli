@@ -1,4 +1,7 @@
-# controle_serial_monitor
-(Felipe, por favor colocar o seu código aqui...)
+# serial_monitor_control
 
 - Código para controlar o motor pelo Serial Monitor. Mostra o RPM do motor.
+
+## Como testar
+
+## Resultados esperados
