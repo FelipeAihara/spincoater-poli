@@ -31,7 +31,6 @@ ESP32 USB ---------------------- computador
 ```
 
 - O GND em comum é obrigatório.
-- O pull-up é obrigatório no modo bidirecional: ele mantém a linha em nível alto quando nem o ESP32 nem o ESC estão puxando.
 - O resistor em série protege o GPIO se o ESP32 e o ESC tentarem controlar a linha ao mesmo tempo. Não use valores altos, como 1 kΩ: junto com o pull-up, ele forma um divisor, e o nível baixo pode não ser reconhecido.
 - Não ligue o 5 V do BEC no ESP32 enquanto ele estiver no USB.
 - Para inverter o sentido do motor, troque dois dos três fios do motor.
@@ -63,6 +62,7 @@ A ordem importa: se o ESC ligar com o fio de sinal em nível alto, ele fica no b
 
 | Sintoma | O que verificar |
 |---|---|
+| Não funciona | Primeiro suspeito principal: MAU CONTATO (passei umas 3 horas depurando isso...)! |
 | ESC não dá bipe | Siga a ordem de ligar; confira bateria e GND |
 | `Sem resposta do ESC` | Resistor pull-up, GND, fio no GPIO 16. A linha `SINAL:` mostra os pulsos capturados (nível:duração em µs) |
 | `port is busy` ao gravar | Feche o Serial Monitor ou outro programa usando a porta |

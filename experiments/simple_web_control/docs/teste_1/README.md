@@ -1,0 +1,2 @@
+- Testa o controle do motor (ele consegue fazer a rampa?). Receita utilizada:
+    - deposição 10 s, subida 10 s, 3000 RPM por 20 s, descida 10 s; total 50 s

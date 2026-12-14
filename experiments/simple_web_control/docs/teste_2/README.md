@@ -1,0 +1,1 @@
+- Testa o botão parar do site (ainda vou implementar o físico)
