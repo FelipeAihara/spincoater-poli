@@ -7,26 +7,26 @@
 clear; clc
 
 %% ---------- planta (o motor "de verdade" na simulacao) ----------
-curva_u   = [0 2 4 8 12 16 20 25 30];    % throttle (%)
-curva_rpm = [0 0 950 1950 2950 3950 4950 6200 7450];  % RPM
-tau = 0.15;          % constante de tempo (s)
+curva_u   = [0 2 4 8 12 16 20 25 30 35 40];    % throttle (%)
+curva_rpm = [0 0 950 1950 2950 3950 4950 6200 7450 8700 9950];  % RPM
+tau = 0.47;          % constante de tempo (s)
 L   = 0.02;          % atraso (s)
-atrito = 0;          % RPM perdidos por atrito extra, ex.: vedacao do vacuo
+atrito = 700;          % RPM perdidos por atrito extra, ex.: vedacao do vacuo
 ruido_rpm = 10;      % desvio padrao do ruido de medida
 
 %% ---------- modelo conhecido pelo controlador ----------
 % De proposito diferente da planta, para o PI ter erro a corrigir.
-m_u   = [0 2 4 8 12 16 20 25 30];
-m_rpm = [0 1 1056 2112 3168 4224 5280 6600 7920];  % ideal: 264 RPM/% (1100 Kv, 24 V)
-m_tau = 0.12;
+m_u   = [0 2 4 8 12 16 20 25 30 35 40];
+m_rpm = [0 1 1056 2112 3168 4224 5280 6600 7920 9240 10560];  % ideal: 264 RPM/% (1100 Kv, 24 V)
+m_tau = 0.38;
 m_L   = 0.02;
 m_K   = 264;         % RPM por %
 
 %% ---------- perfil desejado ----------
-rpm_alvo = 3000;     % RPM
-acel     = 1000;     % RPM/s
+rpm_alvo = 6000;     % RPM
+acel     = 5000;     % RPM/s
 desac    = 1000;     % RPM/s
-patamar  = 10;       % s
+patamar  = 6;       % s
 
 %% ---------- controlador (IMC, depois amortecido) ----------
 Ts  = 0.005;         % periodo do controle no ESP32 (s)
@@ -36,7 +36,7 @@ Kp  = 1.5 * Kp0;                    % ressintonia para nao passar do alvo
 Ki  = 0.25 * Kp0 / m_tau;           % %/(RPM.s)
 atraso_ref = m_L + Ts;              % atraso da referencia vista pelo PI (s)
 Kaw = 1 / m_tau;                    % anti-windup (1/s)
-u_max = 30;                         % limite de throttle (%)
+u_max = 40;                         % limite de throttle (%)
 passo_dshot = 100 / 1999;           % resolucao do throttle (%)
 
 t_sobe  = rpm_alvo / acel;
